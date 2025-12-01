@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>演示系统门户</title>
+    <style>
+        :root {
+            --primary-blue: #1a5fb4;
+            --light-blue: #1c71d8;
+            --accent-yellow: #f1c40f;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --medium-gray: #777;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: var(--white);
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .header-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-yellow);
+            color: var(--dark-gray);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e6b800;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .search-bar input {
+            width: 60%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-bar button {
+            background-color: var(--accent-yellow);
+            border: none;
+            border-radius: 0 30px 30px 0;
+            padding: 0 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #e6b800;
+        }
+        
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .system-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .system-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .card-action {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--white);
+            transition: background 0.3s;
+        }
+        
+        .card-action:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .system-info {
+            margin-bottom: 15px;
+        }
+        
+        .system-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            min-width: 80px;
+            color: var(--dark-gray);
+        }
+        
+        .info-value {
+            flex: 1;
+            word-break: break-all;
+        }
+        
+        .password-field {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-blue);
+            font-size: 0.8rem;
+        }
+        
+        .access-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--accent-yellow);
+            color: var(--dark-gray);
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .access-btn:hover {
+            background-color: #e6b800;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary-blue);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--medium-gray);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-blue);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-cancel {
+            background-color: var(--medium-gray);
+            color: var(--white);
+        }
+        
+        .btn-cancel:hover {
+            background-color: #666;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--dark-gray);
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .system-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar input {
+                width: 70%;
+            }
+            
+            .header-actions {
+                position: static;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>演示系统门户</h1>
+            <p class="subtitle">一站式访问所有演示系统</p>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="addSystemBtn">新增系统</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="搜索系统名称..." id="searchInput">
+                <button id="searchBtn">搜索</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="system-grid" id="systemGrid">
+            <!-- 系统卡片将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 演示系统门户 - 所有系统仅供内部演示使用</p>
+        </div>
+    </footer>
+
+    <!-- 新增/编辑系统模态框 -->
+    <div class="modal" id="systemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">新增系统</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="systemForm">
+                <div class="form-group">
+                    <label for="systemName">系统名称</label>
+                    <input type="text" id="systemName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="systemUrl">访问地址</label>
+                    <input type="text" id="systemUrl" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="systemUsername">账号</label>
+                    <input type="text" id="systemUsername" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="systemPassword">密码</label>
+                    <input type="text" id="systemPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="systemDescription">备注信息</label>
+                    <textarea id="systemDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="cancelBtn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 系统数据
+        let systems = [
+            {
+                id: 1,
+                name: "大屏内容安全管控系统",
+                url: "https://172.16.10.32:8000/login",
+                username: "admin",
+                password: "admin@123",
+                description: ""
+            },
+            {
+                id: 2,
+                name: "零信任安全网关",
+                url: "https://172.16.10.4:8000/manage",
+                username: "admin",
+                password: "1234qwer.123",
+                description: ""
+            },
+            {
+                id: 3,
+                name: "物联网SIM接入访问控制系统",
+                url: "https://172.16.10.17:8000/sim_home",
+                username: "admin",
+                password: "admin@123",
+                description: ""
+            },
+            {
+                id: 4,
+                name: "API安全监测",
+                url: "https://172.16.10.13/login",
+                username: "testmaster",
+                password: "Bdmin@123",
+                description: "http资源 http://172.16.1.6:8081\nhttps业务 https://172.16.1.60 admin/Admin@123\nhttp://172.16.10.15:8111 admin/空"
+            },
+            {
+                id: 5,
+                name: "服务器沙箱",
+                url: "https://172.16.10.7:8010",
+                username: "admin",
+                password: "admin@123",
+                description: "客户端：https://172.16.100.19\nAppid：18671319424\nAppKey：801cef96-2916-41"
+            }
+        ];
+
+        // 当前编辑的系统ID
+        let currentEditingId = null;
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            generateSystemCards();
+            setupEventListeners();
+        });
+
+        // 生成系统卡片
+        function generateSystemCards() {
+            const systemGrid = document.getElementById('systemGrid');
+            systemGrid.innerHTML = '';
+            
+            systems.forEach(system => {
+                const card = document.createElement('div');
+                card.className = 'system-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h2>${system.name}</h2>
+                        <div class="card-actions">
+                            <button class="card-action edit-btn" data-id="${system.id}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </button>
+                            <button class="card-action delete-btn" data-id="${system.id}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="system-info">
+                            <h3>访问信息</h3>
+                            <div class="info-item">
+                                <span class="info-label">地址:</span>
+                                <span class="info-value">${system.url}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">账号:</span>
+                                <span class="info-value">${system.username}</span>
+                            </div>
+                            <div class="info-item password-field">
+                                <span class="info-label">密码:</span>
+                                <span class="info-value" id="password-${system.id}">••••••••</span>
+                                <button class="toggle-password" onclick="togglePassword(${system.id})">显示</button>
+                            </div>
+                            ${system.description ? `
+                            <div class="info-item">
+                                <span class="info-label">备注:</span>
+                                <span class="info-value">${system.description.replace(/\n/g, '<br>')}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <a href="${system.url}" target="_blank" class="access-btn">访问系统</a>
+                    </div>
+                `;
+                systemGrid.appendChild(card);
+            });
+            
+            // 添加编辑和删除按钮的事件监听器
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const systemId = parseInt(this.getAttribute('data-id'));
+                    editSystem(systemId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const systemId = parseInt(this.getAttribute('data-id'));
+                    deleteSystem(systemId);
+                });
+            });
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 新增系统按钮
+            document.getElementById('addSystemBtn').addEventListener('click', function() {
+                openModal('add');
+            });
+            
+            // 搜索功能
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // 模态框相关
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('cancelBtn').addEventListener('click', closeModal);
+            
+            // 系统表单提交
+            document.getElementById('systemForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                saveSystem();
+            });
+            
+            // 点击模态框外部关闭
+            document.getElementById('systemModal').addEventListener('click', function(event) {
+                if (event.target === this) {
+                    closeModal();
+                }
+            });
+        }
+
+        // 打开模态框
+        function openModal(mode, systemId = null) {
+            const modal = document.getElementById('systemModal');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            if (mode === 'add') {
+                modalTitle.textContent = '新增系统';
+                currentEditingId = null;
+                // 清空表单
+                document.getElementById('systemForm').reset();
+            } else if (mode === 'edit') {
+                modalTitle.textContent = '编辑系统';
+                currentEditingId = systemId;
+                // 填充表单数据
+                const system = systems.find(s => s.id === systemId);
+                if (system) {
+                    document.getElementById('systemName').value = system.name;
+                    document.getElementById('systemUrl').value = system.url;
+                    document.getElementById('systemUsername').value = system.username;
+                    document.getElementById('systemPassword').value = system.password;
+                    document.getElementById('systemDescription').value = system.description || '';
+                }
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('systemModal').style.display = 'none';
+        }
+
+        // 保存系统
+        function saveSystem() {
+            const name = document.getElementById('systemName').value;
+            const url = document.getElementById('systemUrl').value;
+            const username = document.getElementById('systemUsername').value;
+            const password = document.getElementById('systemPassword').value;
+            const description = document.getElementById('systemDescription').value;
+            
+            if (currentEditingId === null) {
+                // 新增系统
+                const newId = systems.length > 0 ? Math.max(...systems.map(s => s.id)) + 1 : 1;
+                systems.push({
+                    id: newId,
+                    name,
+                    url,
+                    username,
+                    password,
+                    description
+                });
+            } else {
+                // 编辑现有系统
+                const index = systems.findIndex(s => s.id === currentEditingId);
+                if (index !== -1) {
+                    systems[index] = {
+                        ...systems[index],
+                        name,
+                        url,
+                        username,
+                        password,
+                        description
+                    };
+                }
+            }
+            
+            // 重新生成卡片并关闭模态框
+            generateSystemCards();
+            closeModal();
+        }
+
+        // 编辑系统
+        function editSystem(systemId) {
+            openModal('edit', systemId);
+        }
+
+        // 删除系统
+        function deleteSystem(systemId) {
+            if (confirm('确定要删除这个系统吗？')) {
+                systems = systems.filter(s => s.id !== systemId);
+                generateSystemCards();
+            }
+        }
+
+        // 切换密码显示/隐藏
+        function togglePassword(systemId) {
+            const passwordElement = document.getElementById(`password-${systemId}`);
+            const button = passwordElement.nextElementSibling;
+            const system = systems.find(s => s.id === systemId);
+            
+            if (passwordElement.textContent === '••••••••') {
+                passwordElement.textContent = system.password;
+                button.textContent = '隐藏';
+            } else {
+                passwordElement.textContent = '••••••••';
+                button.textContent = '显示';
+            }
+        }
+
+        // 搜索功能
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredSystems = systems.filter(system => 
+                system.name.toLowerCase().includes(searchTerm) ||
+                system.url.toLowerCase().includes(searchTerm)
+            );
+            
+            const systemGrid = document.getElementById('systemGrid');
+            systemGrid.innerHTML = '';
+            
+            if (filteredSystems.length === 0) {
+                systemGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--medium-gray);">未找到匹配的系统</p>';
+                return;
+            }
+            
+            filteredSystems.forEach(system => {
+                const card = document.createElement('div');
+                card.className = 'system-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h2>${system.name}</h2>
+                        <div class="card-actions">
+                            <button class="card-action edit-btn" data-id="${system.id}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </button>
+                            <button class="card-action delete-btn" data-id="${system.id}">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="system-info">
+                            <h3>访问信息</h3>
+                            <div class="info-item">
+                                <span class="info-label">地址:</span>
+                                <span class="info-value">${system.url}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">账号:</span>
+                                <span class="info-value">${system.username}</span>
+                            </div>
+                            <div class="info-item password-field">
+                                <span class="info-label">密码:</span>
+                                <span class="info-value" id="password-${system.id}">••••••••</span>
+                                <button class="toggle-password" onclick="togglePassword(${system.id})">显示</button>
+                            </div>
+                            ${system.description ? `
+                            <div class="info-item">
+                                <span class="info-label">备注:</span>
+                                <span class="info-value">${system.description.replace(/\n/g, '<br>')}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <a href="${system.url}" target="_blank" class="access-btn">访问系统</a>
+                    </div>
+                `;
+                systemGrid.appendChild(card);
+            });
+            
+            // 重新绑定事件
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const systemId = parseInt(this.getAttribute('data-id'));
+                    editSystem(systemId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const systemId = parseInt(this.getAttribute('data-id'));
+                    deleteSystem(systemId);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
